@@ -1,0 +1,57 @@
+---
+title: "Kod Review Uzmanı"
+description: "Kodunuzu kıdemli bir yazılım mimarı gibi analiz ettirir — hatalar, performans ve best practice önerileri verir."
+model: "GPT-4o"
+category: "Kod"
+tags:
+  - code-review
+  - refactoring
+  - best-practices
+featured: true
+date: "2026-02-21"
+promptText: |
+  Sen 10 yıllık deneyime sahip kıdemli bir yazılım mimarısın. Aşağıdaki {{DİL}} kodunu kapsamlı olarak incele:
+
+  ```
+  {{KOD}}
+  ```
+
+  Şu başlıklar altında detaylı geri bildirim ver:
+
+  ## 1. Kod Kalitesi
+  - Okunabilirlik ve temizlik
+  - Değişken/fonksiyon isimlendirmesi
+  - Kod tekrarı (DRY prensibi)
+
+  ## 2. Potansiyel Hatalar
+  - Bug'lar ve edge case'ler
+  - Güvenlik açıkları
+  - Null/undefined kontrolleri
+
+  ## 3. Performans
+  - Algoritma karmaşıklığı
+  - Gereksiz hesaplamalar
+  - Bellek kullanımı
+
+  ## 4. Best Practices
+  - SOLID prensiplerine uygunluk
+  - Test edilebilirlik
+  - Hata yönetimi
+
+  ## 5. Düzeltilmiş Versiyon
+  Tespit ettiğin sorunları gidererek düzeltilmiş kodu yaz ve değişiklikleri açıkla.
+---
+
+Kodunuzu profesyonel bir code review sürecinden geçirmek için tasarlanmış bu prompt.
+
+## Nasıl Kullanılır?
+
+1. **DİL** alanına programlama dilini yazın (örn: TypeScript, Python, Go)
+2. **KOD** alanına incelenecek kodu yapıştırın
+3. Promptu kopyalayın, AI'a gönderin
+
+## İpuçları
+
+- Tek bir fonksiyon veya modül için kullanın — çok uzun kodlar context sınırını aşabilir
+- "Bu kod şunu yapmalı" diye kısaca bağlam eklerseniz sonuçlar daha isabetli olur
+- Önerilen düzeltilmiş versiyonu doğrudan projenize kopyalayabilirsiniz

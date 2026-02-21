@@ -1,0 +1,54 @@
+---
+title: "Veri Analizi ve İçgörü Üretici"
+description: "Ham verileri anlamlı içgörülere dönüştürür, trendleri tespit eder ve iş kararlarını destekler."
+model: "Gemini"
+category: "Analiz"
+tags:
+  - veri-analizi
+  - içgörü
+  - karar-destek
+featured: false
+date: "2026-02-19"
+promptText: |
+  Sen deneyimli bir veri bilimcisisin. Aşağıdaki veriyi analiz et:
+
+  Veri Seti: {{VERİ}}
+  Bağlam: {{BAĞLAM}}
+
+  Analiz raporu hazırla:
+
+  ## 1. Özet
+  Veriyi 3 cümleyle özetle.
+
+  ## 2. Temel Bulgular
+  - En önemli 3-5 bulguyu listele
+  - Her bulguyu veriyle destekle
+
+  ## 3. Trendler ve Anomaliler
+  - Dikkat çekici örüntüler
+  - Beklenmedik değerler veya tutarsızlıklar
+
+  ## 4. İş Etkileri
+  - Bu veriden ne gibi kararlar alınabilir?
+  - Risk ve fırsatlar neler?
+
+  ## 5. Sonraki Adımlar
+  - Hangi soruların daha derin incelenmesi gerekiyor?
+  - Hangi ek veriye ihtiyaç var?
+
+  Bulgularını hem teknik olmayan kişilerin anlayabileceği dilde hem de detaylı teknik açıklama olarak yaz.
+---
+
+Ham verileri stratejik içgörülere dönüştürmek için kullanılan bu prompt.
+
+## Ne Zaman Kullanılır?
+
+- Satış verileri, kullanıcı metrikleri, anket sonuçları gibi ham verileri yorumlarken
+- Yöneticilere veya ekibine veri bazlı rapor hazırlarken
+- Bir veri setindeki anomalileri veya fırsatları keşfederken
+
+## İpuçları
+
+- **VERİ** alanına CSV formatında, tablo olarak ya da sayı listesi olarak veri girebilirsiniz
+- **BAĞLAM** kritik — verinin nereden geldiğini ve ne için toplandığını açıklayın
+- Çok büyük veri setleri için önce örnekleme yapın (ilk 50-100 satır)

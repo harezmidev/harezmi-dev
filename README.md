@@ -1,36 +1,113 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# harezmi.dev
 
-## Getting Started
+Kişisel portföy + proje kataloğu sitesi. Next.js 16 + TypeScript + Tailwind CSS v4 + shadcn/ui ile inşa edilmiştir.
 
-First, run the development server:
+## Özellikler
+
+- **Proje Kataloğu** — Arama, etiket filtresi ve sıralama ile tüm projeler
+- **MDX İçerik** — Veritabanı olmadan MDX tabanlı içerik yönetimi
+- **Dinamik OG Görseller** — Edge runtime ile 1200×630 PNG üretimi
+- **Wildcard Subdomain** — `kmquant.harezmi.dev` → `/p/kmquant` rewrite
+- **Güvenlik Başlıkları** — CSP, HSTS, X-Frame-Options, Referrer-Policy
+- **Dark Mode** — next-themes ile flash-free tema geçişi
+- **Çerez Banner** — KVKK uyumlu, yalnızca teknik çerezler
+- **Contact Form** — In-memory rate limiting ile spam koruması
+- **SEO** — JSON-LD, sitemap, robots.txt, generateMetadata
+
+## Hızlı Başlangıç
 
 ```bash
+# Bağımlılıkları yükle
+npm install
+
+# .env.local oluştur
+cp .env.example .env.local
+
+# Geliştirme sunucusunu başlat
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Proje Yapısı
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+content/
+├── projects/    # MDX proje dosyaları
+└── writing/     # MDX yazı dosyaları
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+src/
+├── app/         # Next.js App Router sayfaları
+├── components/  # UI bileşenleri
+├── lib/         # Yardımcı fonksiyonlar (content.ts, seo.ts, ...)
+└── types/       # TypeScript arayüzleri
+```
 
-## Learn More
+## İçerik Ekleme
 
-To learn more about Next.js, take a look at the following resources:
+### Yeni Proje
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+`content/projects/proje-slug.mdx` dosyası oluştur:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```yaml
+---
+title: "Proje Adı"
+slug: "proje-slug"
+description: "Kısa açıklama."
+status: "WIP"  # Idea | WIP | Beta | Shipped | Archived
+tags: ["AI", "Web Dev"]
+stack: ["Next.js", "Python"]
+demoUrl: "https://demo.harezmi.dev"
+repoUrl: "https://github.com/harezmi/proje"
+featured: false
+date: "2025-01-01"
+---
 
-## Deploy on Vercel
+## İçerik buraya gelir...
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Yeni Yazı
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`content/writing/yazi-slug.mdx` dosyası oluştur:
+
+```yaml
+---
+title: "Yazı Başlığı"
+slug: "yazi-slug"
+description: "Kısa açıklama."
+date: "2025-01-01"
+tags: ["AI", "TypeScript"]
+---
+
+## İçerik buraya gelir...
+```
+
+## Dağıtım (Vercel)
+
+1. GitHub'a push et
+2. vercel.com'da projeyi import et
+3. Environment Variables ekle: `NEXT_PUBLIC_SITE_URL=https://harezmi.dev`
+4. Domain ayarları:
+   - `harezmi.dev` → Production
+   - `www.harezmi.dev` → Redirect
+   - `*.harezmi.dev` → Production (wildcard)
+
+## DNS Kayıtları
+
+| Type  | Name | Value                    |
+|-------|------|--------------------------|
+| A     | @    | 76.76.21.21              |
+| A     | www  | 76.76.21.21              |
+| CNAME | *    | cname.vercel-dns.com.    |
+
+## Teknoloji Yığını
+
+- **Framework**: Next.js 16 (App Router)
+- **Dil**: TypeScript
+- **Stil**: Tailwind CSS v4 + shadcn/ui
+- **İçerik**: MDX + gray-matter + next-mdx-remote
+- **Tema**: next-themes
+- **İkonlar**: lucide-react
+- **Host**: Vercel
+
+## Lisans
+
+MIT

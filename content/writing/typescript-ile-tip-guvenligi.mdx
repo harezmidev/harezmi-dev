@@ -1,0 +1,61 @@
+---
+title: "TypeScript ile Tip Güvenliği"
+slug: "typescript-ile-tip-guvenligi"
+description: "Runtime hatalarını derleme zamanında yakalamak için TypeScript en iyi pratikleri."
+date: "2025-09-05"
+tags: ["TypeScript", "Web Dev", "Best Practices"]
+---
+
+## Neden TypeScript?
+
+JavaScript projeleri büyüdükçe tip güvenliğinin önemi artar. TypeScript, runtime'da yaşanan hataların büyük çoğunluğunu derleme aşamasına taşır.
+
+## Zod ile Runtime Validasyon
+
+TypeScript tipler compile-time'da vardır, runtime'da yoktur. API'den gelen verileri validate etmek için Zod kullanıyorum:
+
+```typescript
+import { z } from "zod";
+
+const ProjectSchema = z.object({
+  title: z.string().min(1),
+  status: z.enum(["Idea", "WIP", "Beta", "Shipped", "Archived"]),
+  tags: z.array(z.string()),
+  date: z.string().datetime(),
+});
+
+type Project = z.infer<typeof ProjectSchema>;
+```
+
+## `satisfies` Operatörü
+
+TypeScript 4.9 ile gelen `satisfies`, tip güvenliğini bozmadan nesne literal'larını validate etmenizi sağlar:
+
+```typescript
+const config = {
+  theme: "dark",
+  language: "tr",
+} satisfies Record<string, string>;
+```
+
+## Discriminated Unions
+
+API response'larını modellemek için:
+
+```typescript
+type Result<T> =
+  | { success: true; data: T }
+  | { success: false; error: string };
+
+function handleResult(result: Result<Project>) {
+  if (result.success) {
+    console.log(result.data.title); // Tip güvenli
+  } else {
+    console.error(result.error);
+  }
+}
+```
+
+## Sonuç
+
+TypeScript öğrenme maliyeti var ama orta-büyük projelerde zaman içinde büyük tasarruf sağlıyor.

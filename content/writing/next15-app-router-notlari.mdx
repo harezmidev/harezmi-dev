@@ -1,0 +1,50 @@
+---
+title: "Next.js 15 App Router Notları"
+slug: "next15-app-router-notlari"
+description: "Next.js 15 ile App Router kullanırken öğrendiğim ipuçları ve yaygın tuzaklar."
+date: "2025-10-20"
+tags: ["Next.js", "React", "Web Dev"]
+---
+
+## App Router ile Hayat
+
+Next.js 15 ile birlikte App Router artık production-ready sayılabilir. Pages Router'dan geçiş yaparken dikkat etmem gereken birkaç şey oldu.
+
+## Server vs Client Components
+
+En çok kafa karıştıran konu bu. Basit kural: **veri çekiyorsa server, etkileşim varsa client**.
+
+```tsx
+// Server Component (default)
+export default async function Page() {
+  const data = await fetchData(); // Doğrudan async/await
+  return <div>{data.title}</div>;
+}
+
+// Client Component
+"use client";
+export function Counter() {
+  const [count, setCount] = useState(0); // useState kullanabilir
+  return <button onClick={() => setCount(c => c + 1)}>{count}</button>;
+}
+```
+
+## Caching Stratejisi
+
+App Router'da caching varsayılan olarak agresif. `fetch()` çağrıları önbelleğe alınır.
+
+```tsx
+// Her request'te fresh data
+const data = await fetch(url, { cache: 'no-store' });
+
+// Revalidate every 60 seconds
+const data = await fetch(url, { next: { revalidate: 60 } });
+```
+
+## Metadata API
+
+`generateMetadata` fonksiyonu ile dinamik OG görseller ve SEO metadata'sı oluşturmak artık çok daha kolay.
+
+## Sonuç
+
+App Router ile başlangıç öğrenme eğrisi dik ama bir kez alıştıktan sonra çok daha organize kod yazılabiliyor.

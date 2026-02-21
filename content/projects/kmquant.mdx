@@ -1,0 +1,39 @@
+---
+title: "KMQuant"
+slug: "kmquant"
+description: "Yapay zeka destekli portföy analiz ve risk yönetim aracı. BIST ve kripto piyasalarını gerçek zamanlı takip eder."
+status: "Beta"
+tags: ["AI", "Finance", "Analytics"]
+stack: ["Next.js", "Python", "FastAPI", "OpenAI", "PostgreSQL"]
+demoUrl: "https://kmquant.harezmi.dev"
+repoUrl: "https://github.com/harezmi/kmquant"
+featured: true
+date: "2025-10-01"
+---
+
+## KMQuant Nedir?
+
+KMQuant, bireysel yatırımcıların portföylerini yapay zeka yardımıyla analiz etmelerine olanak tanıyan bir araçtır. BIST ve kripto piyasalarından gerçek zamanlı veri çekerek risk skorlaması ve öneri üretir.
+
+## Temel Özellikler
+
+- **AI Risk Analizi** — GPT-4 tabanlı portföy risk değerlendirmesi
+- **Gerçek Zamanlı Veri** — WebSocket ile canlı fiyat akışı
+- **Çeşitlendirme Önerileri** — Korelasyon matrisine dayalı öneri motoru
+- **Senaryo Analizi** — Piyasa düşüşü senaryolarında portföy simülasyonu
+
+## Teknik Mimari
+
+FastAPI backend, Next.js frontend ve PostgreSQL veritabanı üzerine kurulu. OpenAI API ile entegre risk analizi ve öneri üretimi yapılmaktadır.
+
+```python
+# Risk scoring örneği
+def calculate_risk_score(portfolio: Portfolio) -> float:
+    volatility = calculate_volatility(portfolio.assets)
+    correlation = build_correlation_matrix(portfolio.assets)
+    return weighted_risk(volatility, correlation)
+```
+
+## Durum
+
+Beta aşamasında, aktif kullanıcılardan geri bildirim toplanıyor.
